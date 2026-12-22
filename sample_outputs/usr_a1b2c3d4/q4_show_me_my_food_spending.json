@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_a1b2c3d4",
   "prompt": "Show me my food spending",
   "result": {
     "user_name": "Jose BazBaz",
-    "response": "Between October and December 2025 you spent $12 on Food across 2 transactions. The largest part was Fastfood at $7 (58%), then Coffee ($5).\n\nThis answer is based on limited data, so treat it as indicative.",
+    "response": "Your food spending is tiny \u2014 just **$12 over the last 3 months** (Oct\u2013Dec 2025), split between fast food ($7) and coffee ($5). That's only 2 transactions, so the recent data is thin; since May 2025 you've spent $214 on food in total, led by groceries ($97), restaurants ($50), and fast food ($46). I've charted the recent breakdown for you, but food is clearly a very small slice of your budget.\n\nThis answer is based on limited data, so treat it as indicative.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -60,6 +60,55 @@
               "share_pct": 42
             }
           ]
+        },
+        {
+          "tool": "query_transactions",
+          "ok": true,
+          "args": {
+            "metric": "spend",
+            "period": "all",
+            "group_by": "subcategory",
+            "category_filter": "FOOD",
+            "sort": "desc",
+            "top_n": 5
+          },
+          "operation": "query_transactions",
+          "spec": {
+            "metric": "spend",
+            "period": "all",
+            "group_by": "subcategory",
+            "category_filter": "FOOD",
+            "sort": "desc",
+            "top_n": 5
+          },
+          "period": {
+            "key": "all",
+            "start": "2025-05-01",
+            "end": "2025-12-31",
+            "label": "May 2025 to Dec 2025",
+            "phrase": "between May and December 2025"
+          },
+          "transaction_count": 8,
+          "empty": false,
+          "total": 214,
+          "rows": [
+            {
+              "key": "GROCERIES",
+              "value": 97
+            },
+            {
+              "key": "RESTAURANT",
+              "value": 50
+            },
+            {
+              "key": "FASTFOOD",
+              "value": 46
+            },
+            {
+              "key": "COFFEE",
+              "value": 21
+            }
+          ]
         }
       ]
     },
@@ -67,12 +116,12 @@
       "./output/usr_a1b2c3d4_top_subcategories_food_2025-10_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 61,
+    "latency_ms": 14856,
     "guardrail_flags": [
       "low_confidence"
     ],
     "warnings": [],
     "error": null,
-    "request_id": "6730328e5f04"
+    "request_id": "c049b0b120bd"
   }
 }

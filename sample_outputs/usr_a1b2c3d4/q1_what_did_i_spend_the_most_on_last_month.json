@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_a1b2c3d4",
   "prompt": "What did I spend the most on last month?",
   "result": {
     "user_name": "Jose BazBaz",
-    "response": "In November 2025 you spent $3,099 in total. Your biggest category was Housing at $2,122 (68% of your spending), followed by Travel ($263) and Health ($247).",
+    "response": "Last month (November 2025) you spent the most on **housing** \u2014 $2,122, which was 68% of your $3,099 total. The next biggest were travel ($263) and health ($247), each around 8%. I've made a donut chart showing the full breakdown.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -52,11 +52,11 @@
           "tool": "plot_category_breakdown",
           "ok": true,
           "args": {
-            "period": "last_month",
+            "period": "2025-11",
             "top_n": 7
           },
           "period": {
-            "key": "last_month",
+            "key": "2025-11",
             "start": "2025-11-01",
             "end": "2025-11-30",
             "label": "November 2025",
@@ -117,10 +117,10 @@
       "./output/usr_a1b2c3d4_category_breakdown_2025-11.png"
     ],
     "cache_hit": false,
-    "latency_ms": 110,
+    "latency_ms": 7726,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "66c9305cbcb7"
+    "request_id": "27c4c11a394e"
   }
 }

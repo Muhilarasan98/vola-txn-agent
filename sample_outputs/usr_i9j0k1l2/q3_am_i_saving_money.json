@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_i9j0k1l2",
   "prompt": "Am I saving money?",
   "result": {
     "user_name": "Marcus Johnson",
-    "response": "Yes, you are saving money. Between July and December 2025 you brought in $25,446 and spent $13,828, leaving $11,618 saved (46% of income). 6 of 6 months ended with money left over. Worth checking: you paid insurance more than once in September 2025 and December 2025. Extra recurring charges like this came to $379 in this period.",
+    "response": "Yes \u2014 you're saving consistently. Your best month was November (+$2,241) and your slowest was July (+$1,722), so you're actually saving more as the year goes on.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -128,10 +128,12 @@
       "./output/usr_i9j0k1l2_income_vs_expense_2025-07_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 104,
-    "guardrail_flags": [],
+    "latency_ms": 7183,
+    "guardrail_flags": [
+      "hallucination_removed"
+    ],
     "warnings": [],
     "error": null,
-    "request_id": "dd29b6a72cf7"
+    "request_id": "de50a35a3a0f"
   }
 }

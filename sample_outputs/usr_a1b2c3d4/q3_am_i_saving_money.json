@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_a1b2c3d4",
   "prompt": "Am I saving money?",
   "result": {
     "user_name": "Jose BazBaz",
-    "response": "Yes, you are saving money. Between July and December 2025 you brought in $33,111 and spent $15,835, leaving $17,276 saved (52% of income). 6 of 6 months ended with money left over.",
+    "response": "Yes \u2014 you're saving consistently. Over the last 6 months (July\u2013December 2025) you brought in $33,111 and spent $15,835, netting $17,276 in savings \u2014 a 52% savings rate. Every single month was positive, with your best being October at $3,462 saved. I've charted your income vs. expenses with the net savings line so you can see the trend.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -111,10 +111,10 @@
       "./output/usr_a1b2c3d4_income_vs_expense_2025-07_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 117,
+    "latency_ms": 6876,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "3595b5e3a308"
+    "request_id": "1f05755d4a29"
   }
 }

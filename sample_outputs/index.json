@@ -1,5 +1,5 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "runs": [
     {
       "user_id": "usr_a1b2c3d4",
@@ -10,8 +10,8 @@
       ],
       "cache_hit": false,
       "flags": [],
-      "latency_ms": 110,
-      "response": "In November 2025 you spent $3,099 in total. Your biggest category was Housing at $2,122 (68% of your spending), followed by Travel ($263) and Health ($247)."
+      "latency_ms": 7726,
+      "response": "Last month (November 2025) you spent the most on **housing** \u2014 $2,122, which was 68% of your $3,099 total. The next biggest were travel ($263) and health ($247), each around 8%. I've made a donut chart showing the full breakdown."
     },
     {
       "user_id": "usr_a1b2c3d4",
@@ -22,8 +22,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 108,
-      "response": "Your spending between July and December 2025 peaked in November 2025 at $3,099 and was lowest in July 2025 at $2,187. In December 2025 you spent $2,680 against a 3-month rolling average of $2,854, so the overall direction since the start of the window is up."
+      "latency_ms": 9350,
+      "response": "Your spending has been trending upward \u2014 from $2,187 in July to $2,680 in December, a rise of $493. November was your peak month at $3,099, but December came back down below your 3-month rolling average of $2,854. Overall you spent $15,835 over these six months, and I've made a line chart showing the monthly totals with the rolling average."
     },
     {
       "user_id": "usr_a1b2c3d4",
@@ -34,8 +34,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 117,
-      "response": "Yes, you are saving money. Between July and December 2025 you brought in $33,111 and spent $15,835, leaving $17,276 saved (52% of income). 6 of 6 months ended with money left over."
+      "latency_ms": 6876,
+      "response": "Yes \u2014 you're saving consistently. Over the last 6 months (July\u2013December 2025) you brought in $33,111 and spent $15,835, netting $17,276 in savings \u2014 a 52% savings rate. Every single month was positive, with your best being October at $3,462 saved. I've charted your income vs. expenses with the net savings line so you can see the trend."
     },
     {
       "user_id": "usr_a1b2c3d4",
@@ -48,8 +48,8 @@
       "flags": [
         "low_confidence"
       ],
-      "latency_ms": 61,
-      "response": "Between October and December 2025 you spent $12 on Food across 2 transactions. The largest part was Fastfood at $7 (58%), then Coffee ($5).\n\nThis answer is based on limited data, so treat it as indicative."
+      "latency_ms": 14856,
+      "response": "Your food spending is tiny \u2014 just **$12 over the last 3 months** (Oct\u2013Dec 2025), split between fast food ($7) and coffee ($5). That's only 2 transactions, so the recent data is thin; since May 2025 you've spent $214 on food in total, led by groceries ($97), restaurants ($50), and fast food ($46). I've charted the recent breakdown for you, but food is clearly a very small slice of your budget.\n\nThis answer is based on limited data, so treat it as indicative."
     },
     {
       "user_id": "usr_a1b2c3d4",
@@ -57,14 +57,14 @@
       "prompt": "Give me a full financial report",
       "charts": [
         "./output/usr_a1b2c3d4_income_vs_expense_2025-07_to_2025-12.png",
-        "./output/usr_a1b2c3d4_category_breakdown_2025-10_to_2025-12.png",
+        "./output/usr_a1b2c3d4_category_breakdown_2025-07_to_2025-12.png",
         "./output/usr_a1b2c3d4_spending_trend_2025-07_to_2025-12.png",
-        "./output/usr_a1b2c3d4_top_subcategories_housing_2025-10_to_2025-12.png"
+        "./output/usr_a1b2c3d4_top_subcategories_housing_2025-07_to_2025-12.png"
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 330,
-      "response": "Yes, you are saving money. Between July and December 2025 you brought in $33,111 and spent $15,835, leaving $17,276 saved (52% of income). 6 of 6 months ended with money left over. Between October and December 2025 you spent $8,563 in total. Your biggest category was Housing at $5,982 (70% of your spending), followed by Travel ($834) and Finance ($580). Your spending between July and December 2025 peaked in November 2025 at $3,099 and was lowest in July 2025 at $2,187. In December 2025 you spent $2,680 against a 3-month rolling average of $2,854, so the overall direction since the start of the window is up. Between October and December 2025 you spent $5,982 on Housing across 7 transactions. The largest part was Rent at $5,550 (93%), then Internet ($240), Utilities ($192)."
+      "latency_ms": 11207,
+      "response": "You're in excellent financial shape: over the last 6 months (July\u2013December 2025) you earned $33,111, spent $15,835, and saved $17,276 \u2014 a 52% savings rate, with every single month positive. Housing dominates your spending at $12,090 (76% of the total), almost all of it rent ($11,100), followed by finance ($1,006), health ($855), and travel ($834). Your spending has trended upward, from $2,187 in July to $2,680 in December (a $493 rise), peaking at $3,099 in November before dipping back below your 3-month rolling average of $2,854. I've pulled four charts for you: income vs expense with your savings line, a category breakdown donut, the monthly trend, and a detail view of your housing spending."
     },
     {
       "user_id": "usr_a1b2c3d4",
@@ -75,7 +75,7 @@
       "flags": [
         "empty_result"
       ],
-      "latency_ms": 4,
+      "latency_ms": 3,
       "response": "Your transaction history only covers May 2025 to December 2025. You do have Travel transactions in May 2025, Jun 2025, Oct 2025, Nov 2025, Dec 2025; try asking about one of those months."
     },
     {
@@ -111,8 +111,8 @@
       ],
       "cache_hit": false,
       "flags": [],
-      "latency_ms": 71,
-      "response": "In November 2025 you spent $3,241 in total. Your biggest category was Housing at $2,170 (67% of your spending), followed by Travel ($463) and Shopping ($201)."
+      "latency_ms": 20699,
+      "response": "You spent the most on **Housing** last month (November 2025) \u2014 $2,170, which was 67% of your $3,241 total spending. Travel was a distant second at $463, followed by Shopping at $201. I've put together a donut chart showing the full breakdown above."
     },
     {
       "user_id": "usr_e5f6g7h8",
@@ -123,8 +123,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 96,
-      "response": "Your spending between July and December 2025 peaked in September 2025 at $6,472 and was lowest in July 2025 at $3,165. In December 2025 you spent $5,567 against a 3-month rolling average of $4,557, so the overall direction since the start of the window is up."
+      "latency_ms": 6020,
+      "response": "Here's your spending trend for the last 6 months (July\u2013December 2025). Your spending has been up and down: it peaked in September at $6,472, dropped to a low of $3,165 in July, and December came in at $5,567 \u2014 up sharply from November's $3,241. Your 3-month rolling average is now $4,557, down from its October high of $5,556, so the overall trajectory is moderating despite the December bump. You spent $28,642 in total over these six months."
     },
     {
       "user_id": "usr_e5f6g7h8",
@@ -135,8 +135,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 189,
-      "response": "No, right now you are spending more than you earn. Between July and December 2025 you brought in $27,761 and spent $28,642, a shortfall of $881. 2 of 6 months ended with money left over. Worth checking: you paid rent more than once in August 2025, September 2025, October 2025 and December 2025. Extra recurring charges like this came to $9,939 in this period."
+      "latency_ms": 11932,
+      "response": "No \u2014 over the last 6 months (July\u2013December 2025) you spent $28,642 against $27,761 of income, so you're down $881 overall (a -3% savings rate). Only 2 of the 6 months were positive: July (+$1,435) and November (+$1,495), while September (-$1,872) and December (-$967) were your worst. One big driver: you were charged rent multiple times in several months, adding about $9,939 in extra rent payments beyond your usual one per month \u2014 worth checking with your landlord or bank. The chart below shows your income vs expenses with the net savings line."
     },
     {
       "user_id": "usr_e5f6g7h8",
@@ -147,8 +147,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 53,
-      "response": "Between October and December 2025 you spent $239 on Food across 5 transactions. The largest part was Groceries at $205 (86%), then Fastfood ($20), Coffee ($14)."
+      "latency_ms": 11249,
+      "response": "Here's your food spending for the last 3 months (Oct\u2013Dec 2025) \u2014 it's quite small: just **$239 total** across 5 transactions. Groceries make up the bulk at $205 (86%), with fast food at $20 and coffee at $14. Since that's a fairly thin amount of data, I'd suggest looking at a longer window like the last 6 months if you want a fuller picture of your food habits."
     },
     {
       "user_id": "usr_e5f6g7h8",
@@ -156,14 +156,14 @@
       "prompt": "Give me a full financial report",
       "charts": [
         "./output/usr_e5f6g7h8_income_vs_expense_2025-07_to_2025-12.png",
-        "./output/usr_e5f6g7h8_category_breakdown_2025-10_to_2025-12.png",
+        "./output/usr_e5f6g7h8_category_breakdown_2025-07_to_2025-12.png",
         "./output/usr_e5f6g7h8_spending_trend_2025-07_to_2025-12.png",
-        "./output/usr_e5f6g7h8_top_subcategories_housing_2025-10_to_2025-12.png"
+        "./output/usr_e5f6g7h8_top_subcategories_housing_2025-07_to_2025-12.png"
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 311,
-      "response": "No, right now you are spending more than you earn. Between July and December 2025 you brought in $27,761 and spent $28,642, a shortfall of $881. 2 of 6 months ended with money left over. Worth checking: you paid rent more than once in August 2025, September 2025, October 2025 and December 2025. Extra recurring charges like this came to $9,939 in this period. Between October and December 2025 you spent $13,672 in total. Your biggest category was Housing at $10,710 (78% of your spending), followed by Travel ($1,087) and Finance ($608). Your spending between July and December 2025 peaked in September 2025 at $6,472 and was lowest in July 2025 at $3,165. In December 2025 you spent $5,567 against a 3-month rolling average of $4,557, so the overall direction since the start of the window is up. Between October and December 2025 you spent $10,710 on Housing across 8 transactions. The largest part was Rent at $10,500 (98%), then Internet ($210)."
+      "latency_ms": 15313,
+      "response": "Here's your full report for July\u2013December 2025: you're **not saving** \u2014 you spent $28,642 against $27,761 of income, a net loss of $881 (-3% savings rate), with only July (+$1,435) and November (+$1,495) in the black. **Housing dominates your spending at $23,884 (83%)**, almost all of it rent ($22,539), with Finance ($1,378), Travel ($1,087) and Health ($797) far behind. Your spending peaked in September at $6,472, bottomed in July at $3,165, and December came in at $5,567 \u2014 above your 3-month rolling average of $4,557. One red flag: you were charged rent multiple times in August, September, October and December \u2014 about $9,939 in extra rent payments versus your usual one per month, which is the main reason you're running behind. If those extra charges are errors or prepayments, resolving them would flip your finances from negative to solidly positive."
     },
     {
       "user_id": "usr_e5f6g7h8",
@@ -174,7 +174,7 @@
       "flags": [
         "empty_result"
       ],
-      "latency_ms": 3,
+      "latency_ms": 2,
       "response": "Your transaction history only covers May 2025 to December 2025. You do have Travel transactions in Jun 2025, Nov 2025, Dec 2025; try asking about one of those months."
     },
     {
@@ -210,8 +210,8 @@
       ],
       "cache_hit": false,
       "flags": [],
-      "latency_ms": 59,
-      "response": "In November 2025 you spent $2,078 in total. Your biggest category was Housing at $1,710 (82% of your spending), followed by Health ($158) and Finance ($141)."
+      "latency_ms": 9970,
+      "response": "You spent the most on **Housing** last month \u2014 $1,710, which was 82% of your $2,078 total spending in November. The next biggest categories were Health ($158) and Finance ($141), but they were far behind. I've put together a donut chart showing the full breakdown for you."
     },
     {
       "user_id": "usr_i9j0k1l2",
@@ -222,8 +222,8 @@
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 85,
-      "response": "Your spending between July and December 2025 peaked in July 2025 at $2,492 and was lowest in November 2025 at $2,078. In December 2025 you spent $2,249 against a 3-month rolling average of $2,216, so the overall direction since the start of the window is down."
+      "latency_ms": 7457,
+      "response": "Your spending has been trending gently downward \u2014 from $2,492 in July to $2,249 in December, a drop of $243. Your 3-month rolling average fell from $2,492 to $2,216, with November being your lowest month at $2,078. Overall you spent $13,828 across these six months, so the trend is moving in a healthy direction."
     },
     {
       "user_id": "usr_i9j0k1l2",
@@ -233,9 +233,11 @@
         "./output/usr_i9j0k1l2_income_vs_expense_2025-07_to_2025-12.png"
       ],
       "cache_hit": true,
-      "flags": [],
-      "latency_ms": 104,
-      "response": "Yes, you are saving money. Between July and December 2025 you brought in $25,446 and spent $13,828, leaving $11,618 saved (46% of income). 6 of 6 months ended with money left over. Worth checking: you paid insurance more than once in September 2025 and December 2025. Extra recurring charges like this came to $379 in this period."
+      "flags": [
+        "hallucination_removed"
+      ],
+      "latency_ms": 7183,
+      "response": "Yes \u2014 you're saving consistently. Your best month was November (+$2,241) and your slowest was July (+$1,722), so you're actually saving more as the year goes on."
     },
     {
       "user_id": "usr_i9j0k1l2",
@@ -248,8 +250,8 @@
       "flags": [
         "low_confidence"
       ],
-      "latency_ms": 48,
-      "response": "Between October and December 2025 you spent $38 on Food across 2 transactions. The largest part was Restaurant at $27 (71%), then Coffee ($11).\n\nThis answer is based on limited data, so treat it as indicative."
+      "latency_ms": 9377,
+      "response": "Your food spending is tiny \u2014 just **$38 total** over the last 3 months, across only 2 transactions. It breaks down as $27 on restaurants (71%) and $11 on coffee (29%). Food clearly isn't a big part of your budget \u2014 if you'd like, I can check a longer period like the full year to see if it's always been this low.\n\nThis answer is based on limited data, so treat it as indicative."
     },
     {
       "user_id": "usr_i9j0k1l2",
@@ -257,14 +259,14 @@
       "prompt": "Give me a full financial report",
       "charts": [
         "./output/usr_i9j0k1l2_income_vs_expense_2025-07_to_2025-12.png",
-        "./output/usr_i9j0k1l2_category_breakdown_2025-10_to_2025-12.png",
+        "./output/usr_i9j0k1l2_category_breakdown_2025-07_to_2025-12.png",
         "./output/usr_i9j0k1l2_spending_trend_2025-07_to_2025-12.png",
         "./output/usr_i9j0k1l2_top_subcategories_housing_2025-10_to_2025-12.png"
       ],
       "cache_hit": true,
       "flags": [],
-      "latency_ms": 320,
-      "response": "Yes, you are saving money. Between July and December 2025 you brought in $25,446 and spent $13,828, leaving $11,618 saved (46% of income). 6 of 6 months ended with money left over. Worth checking: you paid insurance more than once in September 2025 and December 2025. Extra recurring charges like this came to $379 in this period. Between October and December 2025 you spent $6,647 in total. Your biggest category was Housing at $5,210 (78% of your spending), followed by Finance ($751) and Health ($330). Your spending between July and December 2025 peaked in July 2025 at $2,492 and was lowest in November 2025 at $2,078. In December 2025 you spent $2,249 against a 3-month rolling average of $2,216, so the overall direction since the start of the window is down. Between October and December 2025 you spent $5,210 on Housing across 7 transactions. The largest part was Rent at $4,950 (95%), then Internet ($260)."
+      "latency_ms": 21107,
+      "response": "You're in excellent financial shape \u2014 over the last 6 months you earned $25,446, spent $13,828, and saved $11,618 (a 46% savings rate), with every single month positive. Your spending is dominated by **Housing** at $10,425 (75% of the total), followed by Finance ($1,444) and Health ($934). Spending has been trending gently downward, from $2,492 in July to $2,249 in December, with November your lowest at $2,078. Within housing, rent is essentially the whole story \u2014 $4,950 (95%) of the last 3 months' $5,210, plus $260 on internet. One thing to check: your insurance was billed twice in both September and December, costing you an extra $379 versus the usual single charge."
     },
     {
       "user_id": "usr_i9j0k1l2",

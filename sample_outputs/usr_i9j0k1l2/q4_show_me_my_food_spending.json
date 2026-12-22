@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_i9j0k1l2",
   "prompt": "Show me my food spending",
   "result": {
     "user_name": "Marcus Johnson",
-    "response": "Between October and December 2025 you spent $38 on Food across 2 transactions. The largest part was Restaurant at $27 (71%), then Coffee ($11).\n\nThis answer is based on limited data, so treat it as indicative.",
+    "response": "Your food spending is tiny \u2014 just **$38 total** over the last 3 months, across only 2 transactions. It breaks down as $27 on restaurants (71%) and $11 on coffee (29%). Food clearly isn't a big part of your budget \u2014 if you'd like, I can check a longer period like the full year to see if it's always been this low.\n\nThis answer is based on limited data, so treat it as indicative.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -60,6 +60,47 @@
               "share_pct": 29
             }
           ]
+        },
+        {
+          "tool": "query_transactions",
+          "ok": true,
+          "args": {
+            "metric": "spend",
+            "period": "last_3_months",
+            "group_by": "subcategory",
+            "category_filter": "FOOD",
+            "sort": "desc",
+            "top_n": 5
+          },
+          "operation": "query_transactions",
+          "spec": {
+            "metric": "spend",
+            "period": "last_3_months",
+            "group_by": "subcategory",
+            "category_filter": "FOOD",
+            "sort": "desc",
+            "top_n": 5
+          },
+          "period": {
+            "key": "last_3_months",
+            "start": "2025-10-01",
+            "end": "2025-12-31",
+            "label": "Oct 2025 to Dec 2025",
+            "phrase": "between October and December 2025"
+          },
+          "transaction_count": 2,
+          "empty": false,
+          "total": 38,
+          "rows": [
+            {
+              "key": "RESTAURANT",
+              "value": 27
+            },
+            {
+              "key": "COFFEE",
+              "value": 11
+            }
+          ]
         }
       ]
     },
@@ -67,12 +108,12 @@
       "./output/usr_i9j0k1l2_top_subcategories_food_2025-10_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 48,
+    "latency_ms": 9377,
     "guardrail_flags": [
       "low_confidence"
     ],
     "warnings": [],
     "error": null,
-    "request_id": "2d4299856894"
+    "request_id": "b72b5c3fd98d"
   }
 }

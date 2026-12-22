@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_e5f6g7h8",
   "prompt": "Give me a full financial report",
   "result": {
     "user_name": "Sarah Collins",
-    "response": "No, right now you are spending more than you earn. Between July and December 2025 you brought in $27,761 and spent $28,642, a shortfall of $881. 2 of 6 months ended with money left over. Worth checking: you paid rent more than once in August 2025, September 2025, October 2025 and December 2025. Extra recurring charges like this came to $9,939 in this period. Between October and December 2025 you spent $13,672 in total. Your biggest category was Housing at $10,710 (78% of your spending), followed by Travel ($1,087) and Finance ($608). Your spending between July and December 2025 peaked in September 2025 at $6,472 and was lowest in July 2025 at $3,165. In December 2025 you spent $5,567 against a 3-month rolling average of $4,557, so the overall direction since the start of the window is up. Between October and December 2025 you spent $10,710 on Housing across 8 transactions. The largest part was Rent at $10,500 (98%), then Internet ($210).",
+    "response": "Here's your full report for July\u2013December 2025: you're **not saving** \u2014 you spent $28,642 against $27,761 of income, a net loss of $881 (-3% savings rate), with only July (+$1,435) and November (+$1,495) in the black. **Housing dominates your spending at $23,884 (83%)**, almost all of it rent ($22,539), with Finance ($1,378), Travel ($1,087) and Health ($797) far behind. Your spending peaked in September at $6,472, bottomed in July at $3,165, and December came in at $5,567 \u2014 above your 3-month rolling average of $4,557. One red flag: you were charged rent multiple times in August, September, October and December \u2014 about $9,939 in extra rent payments versus your usual one per month, which is the main reason you're running behind. If those extra charges are errors or prepayments, resolving them would flip your finances from negative to solidly positive.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -142,63 +142,63 @@
           "tool": "plot_category_breakdown",
           "ok": true,
           "args": {
-            "period": "last_3_months",
+            "period": "last_6_months",
             "top_n": 7
           },
           "period": {
-            "key": "last_3_months",
-            "start": "2025-10-01",
+            "key": "last_6_months",
+            "start": "2025-07-01",
             "end": "2025-12-31",
-            "label": "Oct 2025 to Dec 2025",
-            "phrase": "between October and December 2025"
+            "label": "Jul 2025 to Dec 2025",
+            "phrase": "between July and December 2025"
           },
-          "total_spent": 13672,
+          "total_spent": 28642,
           "categories": [
             {
               "category": "HOUSING",
-              "amount": 10710,
-              "share_pct": 78
+              "amount": 23884,
+              "share_pct": 83
+            },
+            {
+              "category": "FINANCE",
+              "amount": 1378,
+              "share_pct": 5
             },
             {
               "category": "TRAVEL",
               "amount": 1087,
-              "share_pct": 8
-            },
-            {
-              "category": "FINANCE",
-              "amount": 608,
               "share_pct": 4
             },
             {
-              "category": "SHOPPING",
-              "amount": 310,
-              "share_pct": 2
-            },
-            {
-              "category": "TRANSPORT",
-              "amount": 254,
-              "share_pct": 2
-            },
-            {
               "category": "HEALTH",
-              "amount": 244,
-              "share_pct": 2
+              "amount": 797,
+              "share_pct": 3
+            },
+            {
+              "category": "SHOPPING",
+              "amount": 413,
+              "share_pct": 1
+            },
+            {
+              "category": "ENTERTAINMENT",
+              "amount": 278,
+              "share_pct": 1
             },
             {
               "category": "FOOD",
-              "amount": 239,
-              "share_pct": 2
+              "amount": 261,
+              "share_pct": 1
             },
             {
               "category": "Other",
-              "amount": 220,
+              "amount": 544,
               "share_pct": 2
             }
           ],
           "top_category": {
             "category": "HOUSING",
-            "amount": 10710,
-            "share_pct": 78
+            "amount": 23884,
+            "share_pct": 83
           }
         },
         {
@@ -253,31 +253,36 @@
           "ok": true,
           "args": {
             "parent_category": "HOUSING",
-            "period": "last_3_months",
+            "period": "last_6_months",
             "top_n": 5,
             "breakdown": "subcategory"
           },
           "period": {
-            "key": "last_3_months",
-            "start": "2025-10-01",
+            "key": "last_6_months",
+            "start": "2025-07-01",
             "end": "2025-12-31",
-            "label": "Oct 2025 to Dec 2025",
-            "phrase": "between October and December 2025"
+            "label": "Jul 2025 to Dec 2025",
+            "phrase": "between July and December 2025"
           },
           "parent_category": "HOUSING",
           "breakdown": "subcategory",
-          "total_spent": 10710,
-          "transaction_count": 8,
+          "total_spent": 23884,
+          "transaction_count": 24,
           "items": [
             {
               "name": "RENT",
-              "amount": 10500,
-              "share_pct": 98
+              "amount": 22539,
+              "share_pct": 94
+            },
+            {
+              "name": "UTILITIES",
+              "amount": 696,
+              "share_pct": 3
             },
             {
               "name": "INTERNET",
-              "amount": 210,
-              "share_pct": 2
+              "amount": 649,
+              "share_pct": 3
             }
           ]
         }
@@ -285,15 +290,15 @@
     },
     "visualizations": [
       "./output/usr_e5f6g7h8_income_vs_expense_2025-07_to_2025-12.png",
-      "./output/usr_e5f6g7h8_category_breakdown_2025-10_to_2025-12.png",
+      "./output/usr_e5f6g7h8_category_breakdown_2025-07_to_2025-12.png",
       "./output/usr_e5f6g7h8_spending_trend_2025-07_to_2025-12.png",
-      "./output/usr_e5f6g7h8_top_subcategories_housing_2025-10_to_2025-12.png"
+      "./output/usr_e5f6g7h8_top_subcategories_housing_2025-07_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 311,
+    "latency_ms": 15313,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "8829907c6549"
+    "request_id": "9a1b0d52bac0"
   }
 }

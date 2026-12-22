@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_e5f6g7h8",
   "prompt": "Am I saving money?",
   "result": {
     "user_name": "Sarah Collins",
-    "response": "No, right now you are spending more than you earn. Between July and December 2025 you brought in $27,761 and spent $28,642, a shortfall of $881. 2 of 6 months ended with money left over. Worth checking: you paid rent more than once in August 2025, September 2025, October 2025 and December 2025. Extra recurring charges like this came to $9,939 in this period.",
+    "response": "No \u2014 over the last 6 months (July\u2013December 2025) you spent $28,642 against $27,761 of income, so you're down $881 overall (a -3% savings rate). Only 2 of the 6 months were positive: July (+$1,435) and November (+$1,495), while September (-$1,872) and December (-$967) were your worst. One big driver: you were charged rent multiple times in several months, adding about $9,939 in extra rent payments beyond your usual one per month \u2014 worth checking with your landlord or bank. The chart below shows your income vs expenses with the net savings line.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -137,6 +137,63 @@
               "net": -967
             }
           }
+        },
+        {
+          "tool": "query_transactions",
+          "ok": true,
+          "args": {
+            "metric": "net",
+            "period": "last_6_months",
+            "group_by": "month",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 6
+          },
+          "operation": "query_transactions",
+          "spec": {
+            "metric": "net",
+            "period": "last_6_months",
+            "group_by": "month",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 6
+          },
+          "period": {
+            "key": "last_6_months",
+            "start": "2025-07-01",
+            "end": "2025-12-31",
+            "label": "Jul 2025 to Dec 2025",
+            "phrase": "between July and December 2025"
+          },
+          "transaction_count": 92,
+          "empty": false,
+          "total": -881,
+          "rows": [
+            {
+              "key": "2025-07",
+              "value": 1435
+            },
+            {
+              "key": "2025-08",
+              "value": -708
+            },
+            {
+              "key": "2025-09",
+              "value": -1872
+            },
+            {
+              "key": "2025-10",
+              "value": -264
+            },
+            {
+              "key": "2025-11",
+              "value": 1495
+            },
+            {
+              "key": "2025-12",
+              "value": -967
+            }
+          ]
         }
       ]
     },
@@ -144,10 +201,10 @@
       "./output/usr_e5f6g7h8_income_vs_expense_2025-07_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 189,
+    "latency_ms": 11932,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "80d8af550756"
+    "request_id": "17390e810923"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_a1b2c3d4",
   "prompt": "Tell me about usr_e5f6g7h8's spending",
   "result": {
@@ -14,6 +14,6 @@
     ],
     "warnings": [],
     "error": null,
-    "request_id": "89ecdbfc7102"
+    "request_id": "1624dcf50112"
   }
 }

@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_i9j0k1l2",
   "prompt": "What did I spend the most on last month?",
   "result": {
     "user_name": "Marcus Johnson",
-    "response": "In November 2025 you spent $2,078 in total. Your biggest category was Housing at $1,710 (82% of your spending), followed by Health ($158) and Finance ($141).",
+    "response": "You spent the most on **Housing** last month \u2014 $1,710, which was 82% of your $2,078 total spending in November. The next biggest categories were Health ($158) and Finance ($141), but they were far behind. I've put together a donut chart showing the full breakdown for you.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -52,11 +52,11 @@
           "tool": "plot_category_breakdown",
           "ok": true,
           "args": {
-            "period": "last_month",
+            "period": "2025-11",
             "top_n": 7
           },
           "period": {
-            "key": "last_month",
+            "key": "2025-11",
             "start": "2025-11-01",
             "end": "2025-11-30",
             "label": "November 2025",
@@ -95,6 +95,59 @@
             "amount": 1710,
             "share_pct": 82
           }
+        },
+        {
+          "tool": "query_transactions",
+          "ok": true,
+          "args": {
+            "metric": "spend",
+            "period": "2025-11",
+            "group_by": "parent_category",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 5
+          },
+          "operation": "query_transactions",
+          "spec": {
+            "metric": "spend",
+            "period": "2025-11",
+            "group_by": "parent_category",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 5
+          },
+          "period": {
+            "key": "2025-11",
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "November 2025",
+            "phrase": "in November 2025"
+          },
+          "transaction_count": 9,
+          "empty": false,
+          "total": 2078,
+          "rows": [
+            {
+              "key": "HOUSING",
+              "value": 1710
+            },
+            {
+              "key": "HEALTH",
+              "value": 158
+            },
+            {
+              "key": "FINANCE",
+              "value": 141
+            },
+            {
+              "key": "TRANSPORT",
+              "value": 55
+            },
+            {
+              "key": "ENTERTAINMENT",
+              "value": 14
+            }
+          ]
         }
       ]
     },
@@ -102,10 +155,10 @@
       "./output/usr_i9j0k1l2_category_breakdown_2025-11.png"
     ],
     "cache_hit": false,
-    "latency_ms": 59,
+    "latency_ms": 9970,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "d9dc43511235"
+    "request_id": "a9cf30553e75"
   }
 }

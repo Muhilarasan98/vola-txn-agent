@@ -1,5 +1,5 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_i9j0k1l2",
   "prompt": "How much did I spend on travel in March 2025?",
   "result": {
@@ -32,6 +32,6 @@
     ],
     "warnings": [],
     "error": null,
-    "request_id": "4d7181f3bd3a"
+    "request_id": "dfcbdf88e0e0"
   }
 }

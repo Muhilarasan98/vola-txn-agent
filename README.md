@@ -39,6 +39,9 @@ cp .env.example .env                        # add OPENROUTER_API_KEY, never comm
 export $(grep -v '^#' .env | xargs)
 python scripts/run_test_queries.py
 python -m txn_pipeline --user usr_e5f6g7h8 "Am I saving money?"
+
+# Local demo chat UI (reads .env; switch to "Mock (offline)" in the sidebar to run without a key)
+streamlit run app.py
 ```
 
 Free models on OpenRouter come and go. Set `OPENROUTER_MODELS` to two or three current free models that support tool calling (filter by "tools" and price 0 at openrouter.ai/models). The first is the primary and the rest are fallbacks.
@@ -194,17 +197,17 @@ Sarah is the only user who isn't saving, and the reason is in the data rather th
 
 ## Product measurement note
 
-**What "working" means.** The feature works if users get answers they trust and act on, without us having to watch over the AI. Engagement alone would reward a chatty or alarming assistant, so the primary metric has to capture both usefulness and accuracy.
+What "working" means: The feature works if users get answers they trust and act on, without us having to watch over the AI. Engagement alone would reward a chatty or alarming assistant, so the primary metric has to capture both usefulness and accuracy.
 
-**Primary metric: 28-day "insight-to-action" rate.** This is the share of users who ask at least one question and then take a meaningful money action within 7 days: set or adjust a budget, set a savings goal, cancel or dispute a charge (for example, the duplicate rent), or turn on an alert. It ties the feature to Vola's core value, healthier finances, rather than to time in app.
+Primary metric: 28-day insight-to-action rate. This is the share of users who ask at least one question and then take a meaningful money action within 7 days: set or adjust a budget, set a savings goal, cancel or dispute a charge (for example, the duplicate rent), or turn on an alert. It ties the feature to Vola's core value, healthier finances, rather than to time in app.
 
-**Secondary metrics.** 28-day retention of the assistant (users asking again), questions answered without a fallback or refusal, and thumbs-up rate on answers.
+Secondary metrics: 28-day retention of the assistant (users asking again), questions answered without a fallback or refusal, and thumbs-up rate on answers.
 
-**Guardrail metrics (must not regress).**
-- *Trust and safety:* the rate of answers flagged `hallucination_removed` or replaced, user-reported "wrong number" reports, and cross-user / injection blocks. Any confirmed cross-user leak is an automatic stop.
-- *Experience:* p95 latency, fallback rate, and support tickets mentioning the assistant.
-- *Business health:* no drop in existing product metrics (for example, cash-advance repayment rate or subscription churn) in the treatment group.
+Guardrail metrics (must not regress).
+- Trust and safety: the rate of answers flagged `hallucination_removed` or replaced, user-reported "wrong number" reports, and cross-user / injection blocks. Any confirmed cross-user leak is an automatic stop.
+- Experience: p95 latency, fallback rate, and support tickets mentioning the assistant.
+- Business health: no drop in existing product metrics (for example, cash-advance repayment rate or subscription churn) in the treatment group.
 
-**Assignment.** Randomise at the **user** level, not the session level, using a stable hash of `user_id`. The cache and history are per-user, and one person seeing both variants would contaminate the comparison. Use a 50/50 split among eligible active users (at least 30 days of transactions so there's data to analyse). Control gets the current experience; treatment gets the assistant entry point. Stratify by activity level and by whether the user currently saves or overspends, because the feature's value differs a lot between those groups. Ship behind a feature flag with a 1–5% canary first, to check the guardrail metrics before the full test.
+Assignment. Randomise at the user level, not the session level, using a stable hash of `user_id`. The cache and history are per-user, and one person seeing both variants would contaminate the comparison. Use a 50/50 split among eligible active users (at least 30 days of transactions so there's data to analyse). Control gets the current experience; treatment gets the assistant entry point. Stratify by activity level and by whether the user currently saves or overspends, because the feature's value differs a lot between those groups. Ship behind a feature flag with a 1–5% canary first, to check the guardrail metrics before the full test.
 
-**Duration and size.** Run for at least **4 weeks**, covering a full pay and bill cycle (rent is monthly). Fix the duration in advance and don't stop early on a good-looking day. For example, a 20% baseline action rate and a 2-point minimum detectable lift at 80% power and α = 0.05 needs roughly 6,500 users per arm. Readout: the difference in the primary metric with a confidence interval, the guardrails checked against pre-agreed thresholds, and a novelty check comparing week 1 with weeks 3–4.
+Duration and size. Run for at least 4 weeks, covering a full pay and bill cycle (rent is monthly). Fix the duration in advance and don't stop early on a good-looking day. For example, a 20% baseline action rate and a 2-point minimum detectable lift at 80% power and α = 0.05 needs roughly 6,500 users per arm. Readout: the difference in the primary metric with a confidence interval, the guardrails checked against pre-agreed thresholds, and a novelty check comparing week 1 with weeks 3–4.

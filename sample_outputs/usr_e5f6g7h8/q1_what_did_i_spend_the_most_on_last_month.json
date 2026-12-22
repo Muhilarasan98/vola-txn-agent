@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_e5f6g7h8",
   "prompt": "What did I spend the most on last month?",
   "result": {
     "user_name": "Sarah Collins",
-    "response": "In November 2025 you spent $3,241 in total. Your biggest category was Housing at $2,170 (67% of your spending), followed by Travel ($463) and Shopping ($201).",
+    "response": "You spent the most on **Housing** last month (November 2025) \u2014 $2,170, which was 67% of your $3,241 total spending. Travel was a distant second at $463, followed by Shopping at $201. I've put together a donut chart showing the full breakdown above.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -110,6 +110,71 @@
             "amount": 2170,
             "share_pct": 67
           }
+        },
+        {
+          "tool": "query_transactions",
+          "ok": true,
+          "args": {
+            "metric": "spend",
+            "period": "last_month",
+            "group_by": "parent_category",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 10
+          },
+          "operation": "query_transactions",
+          "spec": {
+            "metric": "spend",
+            "period": "last_month",
+            "group_by": "parent_category",
+            "category_filter": null,
+            "sort": "desc",
+            "top_n": 10
+          },
+          "period": {
+            "key": "last_month",
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "November 2025",
+            "phrase": "in November 2025"
+          },
+          "transaction_count": 12,
+          "empty": false,
+          "total": 3241,
+          "rows": [
+            {
+              "key": "HOUSING",
+              "value": 2170
+            },
+            {
+              "key": "TRAVEL",
+              "value": 463
+            },
+            {
+              "key": "SHOPPING",
+              "value": 201
+            },
+            {
+              "key": "FINANCE",
+              "value": 195
+            },
+            {
+              "key": "HEALTH",
+              "value": 82
+            },
+            {
+              "key": "TRANSPORT",
+              "value": 74
+            },
+            {
+              "key": "ENTERTAINMENT",
+              "value": 49
+            },
+            {
+              "key": "FOOD",
+              "value": 7
+            }
+          ]
         }
       ]
     },
@@ -117,10 +182,10 @@
       "./output/usr_e5f6g7h8_category_breakdown_2025-11.png"
     ],
     "cache_hit": false,
-    "latency_ms": 71,
+    "latency_ms": 20699,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "c6be870575dc"
+    "request_id": "87a224a3daa6"
   }
 }

@@ -1,10 +1,10 @@
 {
-  "llm_mode": "mock",
+  "llm_mode": "live",
   "user_id": "usr_i9j0k1l2",
   "prompt": "Show me my spending trend",
   "result": {
     "user_name": "Marcus Johnson",
-    "response": "Your spending between July and December 2025 peaked in July 2025 at $2,492 and was lowest in November 2025 at $2,078. In December 2025 you spent $2,249 against a 3-month rolling average of $2,216, so the overall direction since the start of the window is down.",
+    "response": "Your spending has been trending gently downward \u2014 from $2,492 in July to $2,249 in December, a drop of $243. Your 3-month rolling average fell from $2,492 to $2,216, with November being your lowest month at $2,078. Overall you spent $13,828 across these six months, so the trend is moving in a healthy direction.",
     "data_summary": {
       "baseline": {
         "period": {
@@ -101,10 +101,10 @@
       "./output/usr_i9j0k1l2_spending_trend_2025-07_to_2025-12.png"
     ],
     "cache_hit": true,
-    "latency_ms": 85,
+    "latency_ms": 7457,
     "guardrail_flags": [],
     "warnings": [],
     "error": null,
-    "request_id": "359f9ebed0e6"
+    "request_id": "d1d24597385a"
   }
 }
