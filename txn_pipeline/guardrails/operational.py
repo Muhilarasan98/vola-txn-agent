@@ -82,9 +82,17 @@ class Redactor:
         terms.sort(key=lambda t: len(t[0]), reverse=True)
         self._patterns = [(re.compile(rf"(?<!\w){re.escape(t)}(?!\w)", re.I), r) for t, r in terms]
 
+    SECRET_PATTERNS = [
+        (re.compile(r"\b(?:\d[ -]?){13,19}\b"), "[CARD_OR_ACCOUNT]"),
+        (re.compile(r"\b\d{3}-\d{2}-\d{4}\b"), "[SSN]"),
+        (re.compile(r"\b(password|passcode|cvv|pin)\b(\s*[:=]?\s*)\S+", re.I), r"\1\2[SECRET]"),
+    ]
+
     def __call__(self, text: str) -> str:
         if not text:
             return text
+        for pat, repl in self.SECRET_PATTERNS:
+            text = pat.sub(repl, text)
         for pat, repl in self._patterns:
             text = pat.sub(repl, text)
         return text

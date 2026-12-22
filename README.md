@@ -32,7 +32,7 @@ pip install -r requirements.txt
 
 # Offline, deterministic (no network, no key)
 MOCK_LLM=1 python scripts/run_test_queries.py
-pytest -q                                   # 104 tests, about 5 s, no network
+pytest -q                                   # 105 tests, about 5 s, no network
 
 # Live with OpenRouter
 cp .env.example .env                        # add OPENROUTER_API_KEY, never commit .env
@@ -112,7 +112,7 @@ run(user_id, prompt)
 | Out-3 | Confidence gating | Tool returned empty but the model didn't say so → explanation appended. Fewer than 3 transactions behind the answer → "limited data" caveat. | `insufficient_data_disclosed`, `low_confidence`, `empty_result` |
 | Out-4 | Leakage (extra) | Other users' names/ids or the per-process **system-prompt canary** in the output → blocked. | `output_leak_blocked` |
 | Op-1 | Token budget | 6,000 tokens per call (input + 700 output). Trims few-shot history, then profile detail, then large tool payloads. | `context_trimmed_to_token_budget` |
-| Op-2 | Audit log | `logs/audit.jsonl`: ts, request_id, user_id, redacted prompt, redacted response summary, latency, flags, cache_hit, tools, model, status. User and merchant names are replaced by `[USER]` / `[MERCHANT]`. | n/a |
+| Op-2 | Audit log | `logs/audit.jsonl`: ts, request_id, user_id, redacted prompt, redacted response summary, latency, flags, cache_hit, tools, model, status. User and merchant names are replaced by `[USER]` / `[MERCHANT]`; card/account numbers, SSNs and passwords are masked too. | n/a |
 | Op-3 | Timeout + breaker | Per-call HTTP timeout (20 s) and a per-request deadline (60 s). Breaker opens after 3 consecutive failed requests, half-opens after 60 s, one trial call. | `llm_fallback:timeout`, `llm_fallback:circuit_open` |
 
 ## User cache
@@ -163,7 +163,7 @@ Sarah is the only user who isn't saving, and the reason is in the data rather th
 
 ## Tests
 
-`pytest -q` gives **104 tests**, with no network needed.
+`pytest -q` gives **105 tests**, with no network needed.
 
 - `test_input_guardrails.py`: 13 injection variants (leetspeak, zero-width, chat-template tokens), 7 cross-user variants, scope, truncation, injection hidden past the truncation point.
 - `test_output_guardrails.py`: grounding (±$1, wrong %, wrong dates, prompt echo allowed), toxicity, leak + canary, confidence gating.

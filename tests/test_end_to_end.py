@@ -84,3 +84,11 @@ def test_duplicate_rent_is_surfaced_for_sarah(pipeline):
 def test_jose_has_no_false_duplicate_alert(pipeline):
     r = pipeline.run(JOSE, "Am I saving money?")
     assert r["data_summary"]["tool_results"][0]["unusual_recurring_charges"] == []
+
+
+def test_audit_log_masks_card_numbers_and_secrets(pipeline):
+    pipeline.run(JOSE, "My card 4111 1111 1111 1111 and password: hunter2, what did I spend last month?")
+    with open(pipeline.s.audit_log_path) as fh:
+        line = fh.read()
+    assert "4111" not in line and "hunter2" not in line
+    assert "[CARD_OR_ACCOUNT]" in line and "[SECRET]" in line
