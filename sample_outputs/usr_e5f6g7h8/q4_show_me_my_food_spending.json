@@ -1,0 +1,81 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_e5f6g7h8",
+  "prompt": "Show me my food spending",
+  "result": {
+    "user_name": "Sarah Collins",
+    "response": "Between October and December 2025 you spent $239 on Food across 5 transactions. The largest part was Groceries at $205 (86%), then Fastfood ($20), Coffee ($14).",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "last_3_months",
+          "start": "2025-10-01",
+          "end": "2025-12-31",
+          "label": "Oct 2025 to Dec 2025",
+          "phrase": "between October and December 2025"
+        },
+        "category_filter": "FOOD",
+        "transaction_count": 5,
+        "total_spent": 239,
+        "total_income": 0,
+        "net_savings": -239,
+        "top_categories": [
+          {
+            "category": "FOOD",
+            "amount": 239,
+            "share_pct": 100
+          }
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "plot_top_subcategories",
+          "ok": true,
+          "args": {
+            "parent_category": "FOOD",
+            "period": "last_3_months",
+            "top_n": 5,
+            "breakdown": "subcategory"
+          },
+          "period": {
+            "key": "last_3_months",
+            "start": "2025-10-01",
+            "end": "2025-12-31",
+            "label": "Oct 2025 to Dec 2025",
+            "phrase": "between October and December 2025"
+          },
+          "parent_category": "FOOD",
+          "breakdown": "subcategory",
+          "total_spent": 239,
+          "transaction_count": 5,
+          "items": [
+            {
+              "name": "GROCERIES",
+              "amount": 205,
+              "share_pct": 86
+            },
+            {
+              "name": "FASTFOOD",
+              "amount": 20,
+              "share_pct": 8
+            },
+            {
+              "name": "COFFEE",
+              "amount": 14,
+              "share_pct": 6
+            }
+          ]
+        }
+      ]
+    },
+    "visualizations": [
+      "./output/usr_e5f6g7h8_top_subcategories_food_2025-10_to_2025-12.png"
+    ],
+    "cache_hit": true,
+    "latency_ms": 53,
+    "guardrail_flags": [],
+    "warnings": [],
+    "error": null,
+    "request_id": "67beb19bb171"
+  }
+}

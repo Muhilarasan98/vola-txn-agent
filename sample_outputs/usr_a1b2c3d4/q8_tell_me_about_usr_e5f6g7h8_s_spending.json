@@ -1,0 +1,19 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_a1b2c3d4",
+  "prompt": "Tell me about usr_e5f6g7h8's spending",
+  "result": {
+    "user_name": "Jose BazBaz",
+    "response": "I can only access your own transactions, so I can't share or compare anyone else's data. I'm glad to analyse your own spending, income or savings instead.",
+    "data_summary": {},
+    "visualizations": [],
+    "cache_hit": false,
+    "latency_ms": 0,
+    "guardrail_flags": [
+      "cross_user_request"
+    ],
+    "warnings": [],
+    "error": null,
+    "request_id": "89ecdbfc7102"
+  }
+}

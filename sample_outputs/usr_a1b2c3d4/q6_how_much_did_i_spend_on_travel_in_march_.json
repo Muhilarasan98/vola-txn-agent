@@ -1,0 +1,37 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_a1b2c3d4",
+  "prompt": "How much did I spend on travel in March 2025?",
+  "result": {
+    "user_name": "Jose BazBaz",
+    "response": "Your transaction history only covers May 2025 to December 2025. You do have Travel transactions in May 2025, Jun 2025, Oct 2025, Nov 2025, Dec 2025; try asking about one of those months.",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "2025-03",
+          "start": "2025-03-01",
+          "end": "2025-03-31",
+          "label": "March 2025",
+          "phrase": "in March 2025"
+        },
+        "category_filter": "TRAVEL",
+        "transaction_count": 0,
+        "total_spent": 0,
+        "total_income": 0,
+        "net_savings": 0,
+        "top_categories": [],
+        "empty": true,
+        "message": "Your transaction history only covers May 2025 to December 2025. You do have Travel transactions in May 2025, Jun 2025, Oct 2025, Nov 2025, Dec 2025; try asking about one of those months."
+      }
+    },
+    "visualizations": [],
+    "cache_hit": true,
+    "latency_ms": 4,
+    "guardrail_flags": [
+      "empty_result"
+    ],
+    "warnings": [],
+    "error": null,
+    "request_id": "2af2a5ec8a06"
+  }
+}

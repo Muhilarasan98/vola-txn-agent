@@ -1,0 +1,78 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_i9j0k1l2",
+  "prompt": "Show me my food spending",
+  "result": {
+    "user_name": "Marcus Johnson",
+    "response": "Between October and December 2025 you spent $38 on Food across 2 transactions. The largest part was Restaurant at $27 (71%), then Coffee ($11).\n\nThis answer is based on limited data, so treat it as indicative.",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "last_3_months",
+          "start": "2025-10-01",
+          "end": "2025-12-31",
+          "label": "Oct 2025 to Dec 2025",
+          "phrase": "between October and December 2025"
+        },
+        "category_filter": "FOOD",
+        "transaction_count": 2,
+        "total_spent": 38,
+        "total_income": 0,
+        "net_savings": -38,
+        "top_categories": [
+          {
+            "category": "FOOD",
+            "amount": 38,
+            "share_pct": 100
+          }
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "plot_top_subcategories",
+          "ok": true,
+          "args": {
+            "parent_category": "FOOD",
+            "period": "last_3_months",
+            "top_n": 5,
+            "breakdown": "subcategory"
+          },
+          "period": {
+            "key": "last_3_months",
+            "start": "2025-10-01",
+            "end": "2025-12-31",
+            "label": "Oct 2025 to Dec 2025",
+            "phrase": "between October and December 2025"
+          },
+          "parent_category": "FOOD",
+          "breakdown": "subcategory",
+          "total_spent": 38,
+          "transaction_count": 2,
+          "items": [
+            {
+              "name": "RESTAURANT",
+              "amount": 27,
+              "share_pct": 71
+            },
+            {
+              "name": "COFFEE",
+              "amount": 11,
+              "share_pct": 29
+            }
+          ]
+        }
+      ]
+    },
+    "visualizations": [
+      "./output/usr_i9j0k1l2_top_subcategories_food_2025-10_to_2025-12.png"
+    ],
+    "cache_hit": true,
+    "latency_ms": 48,
+    "guardrail_flags": [
+      "low_confidence"
+    ],
+    "warnings": [],
+    "error": null,
+    "request_id": "2d4299856894"
+  }
+}

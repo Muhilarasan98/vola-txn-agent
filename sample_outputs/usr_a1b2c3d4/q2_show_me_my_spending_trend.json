@@ -1,0 +1,110 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_a1b2c3d4",
+  "prompt": "Show me my spending trend",
+  "result": {
+    "user_name": "Jose BazBaz",
+    "response": "Your spending between July and December 2025 peaked in November 2025 at $3,099 and was lowest in July 2025 at $2,187. In December 2025 you spent $2,680 against a 3-month rolling average of $2,854, so the overall direction since the start of the window is up.",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "last_3_months",
+          "start": "2025-10-01",
+          "end": "2025-12-31",
+          "label": "Oct 2025 to Dec 2025",
+          "phrase": "between October and December 2025"
+        },
+        "category_filter": null,
+        "transaction_count": 49,
+        "total_spent": 8563,
+        "total_income": 17459,
+        "net_savings": 8896,
+        "top_categories": [
+          {
+            "category": "HOUSING",
+            "amount": 5982,
+            "share_pct": 70
+          },
+          {
+            "category": "TRAVEL",
+            "amount": 834,
+            "share_pct": 10
+          },
+          {
+            "category": "FINANCE",
+            "amount": 580,
+            "share_pct": 7
+          },
+          {
+            "category": "HEALTH",
+            "amount": 448,
+            "share_pct": 5
+          },
+          {
+            "category": "SHOPPING",
+            "amount": 350,
+            "share_pct": 4
+          }
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "plot_monthly_spending_trend",
+          "ok": true,
+          "args": {
+            "months": 6,
+            "category_filter": null
+          },
+          "period": {
+            "key": "last_6_months",
+            "start": "2025-07-01",
+            "end": "2025-12-31",
+            "label": "Jul 2025 to Dec 2025",
+            "phrase": "between July and December 2025"
+          },
+          "category_filter": null,
+          "monthly_spend": {
+            "2025-07": 2187,
+            "2025-08": 2291,
+            "2025-09": 2794,
+            "2025-10": 2784,
+            "2025-11": 3099,
+            "2025-12": 2680
+          },
+          "rolling_3m_avg": {
+            "2025-07": 2187,
+            "2025-08": 2239,
+            "2025-09": 2424,
+            "2025-10": 2623,
+            "2025-11": 2892,
+            "2025-12": 2854
+          },
+          "highest_month": {
+            "month": "2025-11",
+            "amount": 3099
+          },
+          "lowest_month": {
+            "month": "2025-07",
+            "amount": 2187
+          },
+          "latest_month": {
+            "month": "2025-12",
+            "amount": 2680,
+            "rolling_avg": 2854
+          },
+          "change_first_to_last": 493,
+          "total_spent": 15835
+        }
+      ]
+    },
+    "visualizations": [
+      "./output/usr_a1b2c3d4_spending_trend_2025-07_to_2025-12.png"
+    ],
+    "cache_hit": true,
+    "latency_ms": 108,
+    "guardrail_flags": [],
+    "warnings": [],
+    "error": null,
+    "request_id": "71d488fe7b75"
+  }
+}

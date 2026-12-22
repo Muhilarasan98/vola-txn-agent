@@ -1,0 +1,137 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_i9j0k1l2",
+  "prompt": "Am I saving money?",
+  "result": {
+    "user_name": "Marcus Johnson",
+    "response": "Yes, you are saving money. Between July and December 2025 you brought in $25,446 and spent $13,828, leaving $11,618 saved (46% of income). 6 of 6 months ended with money left over. Worth checking: you paid insurance more than once in September 2025 and December 2025. Extra recurring charges like this came to $379 in this period.",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "last_3_months",
+          "start": "2025-10-01",
+          "end": "2025-12-31",
+          "label": "Oct 2025 to Dec 2025",
+          "phrase": "between October and December 2025"
+        },
+        "category_filter": null,
+        "transaction_count": 41,
+        "total_spent": 6647,
+        "total_income": 12804,
+        "net_savings": 6157,
+        "top_categories": [
+          {
+            "category": "HOUSING",
+            "amount": 5210,
+            "share_pct": 78
+          },
+          {
+            "category": "FINANCE",
+            "amount": 751,
+            "share_pct": 11
+          },
+          {
+            "category": "HEALTH",
+            "amount": 330,
+            "share_pct": 5
+          },
+          {
+            "category": "TRANSPORT",
+            "amount": 185,
+            "share_pct": 3
+          },
+          {
+            "category": "EDUCATION",
+            "amount": 46,
+            "share_pct": 1
+          }
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "plot_income_vs_expense",
+          "ok": true,
+          "args": {
+            "months": 6,
+            "show_net_line": true
+          },
+          "unusual_recurring_charges": [
+            {
+              "subcategory": "INSURANCE",
+              "month": "2025-09",
+              "charges": 2,
+              "usual_charges": 1,
+              "paid": 285,
+              "extra_vs_usual": 167
+            },
+            {
+              "subcategory": "INSURANCE",
+              "month": "2025-12",
+              "charges": 2,
+              "usual_charges": 1,
+              "paid": 330,
+              "extra_vs_usual": 212
+            }
+          ],
+          "unusual_recurring_extra_total": 379,
+          "period": {
+            "key": "last_6_months",
+            "start": "2025-07-01",
+            "end": "2025-12-31",
+            "label": "Jul 2025 to Dec 2025",
+            "phrase": "between July and December 2025"
+          },
+          "total_income": 25446,
+          "total_expense": 13828,
+          "net_savings": 11618,
+          "savings_rate_pct": 46,
+          "is_saving": true,
+          "months_positive": 6,
+          "months_negative": 0,
+          "months_count": 6,
+          "monthly": {
+            "2025-07": {
+              "income": 4214,
+              "expense": 2492,
+              "net": 1722
+            },
+            "2025-08": {
+              "income": 4214,
+              "expense": 2463,
+              "net": 1751
+            },
+            "2025-09": {
+              "income": 4214,
+              "expense": 2226,
+              "net": 1988
+            },
+            "2025-10": {
+              "income": 4271,
+              "expense": 2320,
+              "net": 1951
+            },
+            "2025-11": {
+              "income": 4319,
+              "expense": 2078,
+              "net": 2241
+            },
+            "2025-12": {
+              "income": 4214,
+              "expense": 2249,
+              "net": 1965
+            }
+          }
+        }
+      ]
+    },
+    "visualizations": [
+      "./output/usr_i9j0k1l2_income_vs_expense_2025-07_to_2025-12.png"
+    ],
+    "cache_hit": true,
+    "latency_ms": 104,
+    "guardrail_flags": [],
+    "warnings": [],
+    "error": null,
+    "request_id": "dd29b6a72cf7"
+  }
+}

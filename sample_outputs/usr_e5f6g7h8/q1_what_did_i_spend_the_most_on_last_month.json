@@ -1,0 +1,126 @@
+{
+  "llm_mode": "mock",
+  "user_id": "usr_e5f6g7h8",
+  "prompt": "What did I spend the most on last month?",
+  "result": {
+    "user_name": "Sarah Collins",
+    "response": "In November 2025 you spent $3,241 in total. Your biggest category was Housing at $2,170 (67% of your spending), followed by Travel ($463) and Shopping ($201).",
+    "data_summary": {
+      "baseline": {
+        "period": {
+          "key": "last_month",
+          "start": "2025-11-01",
+          "end": "2025-11-30",
+          "label": "November 2025",
+          "phrase": "in November 2025"
+        },
+        "category_filter": null,
+        "transaction_count": 15,
+        "total_spent": 3241,
+        "total_income": 4736,
+        "net_savings": 1495,
+        "top_categories": [
+          {
+            "category": "HOUSING",
+            "amount": 2170,
+            "share_pct": 67
+          },
+          {
+            "category": "TRAVEL",
+            "amount": 463,
+            "share_pct": 14
+          },
+          {
+            "category": "SHOPPING",
+            "amount": 201,
+            "share_pct": 6
+          },
+          {
+            "category": "FINANCE",
+            "amount": 195,
+            "share_pct": 6
+          },
+          {
+            "category": "HEALTH",
+            "amount": 82,
+            "share_pct": 3
+          }
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "plot_category_breakdown",
+          "ok": true,
+          "args": {
+            "period": "last_month",
+            "top_n": 7
+          },
+          "period": {
+            "key": "last_month",
+            "start": "2025-11-01",
+            "end": "2025-11-30",
+            "label": "November 2025",
+            "phrase": "in November 2025"
+          },
+          "total_spent": 3241,
+          "categories": [
+            {
+              "category": "HOUSING",
+              "amount": 2170,
+              "share_pct": 67
+            },
+            {
+              "category": "TRAVEL",
+              "amount": 463,
+              "share_pct": 14
+            },
+            {
+              "category": "SHOPPING",
+              "amount": 201,
+              "share_pct": 6
+            },
+            {
+              "category": "FINANCE",
+              "amount": 195,
+              "share_pct": 6
+            },
+            {
+              "category": "HEALTH",
+              "amount": 82,
+              "share_pct": 3
+            },
+            {
+              "category": "TRANSPORT",
+              "amount": 74,
+              "share_pct": 2
+            },
+            {
+              "category": "ENTERTAINMENT",
+              "amount": 49,
+              "share_pct": 2
+            },
+            {
+              "category": "Other",
+              "amount": 7,
+              "share_pct": 0
+            }
+          ],
+          "top_category": {
+            "category": "HOUSING",
+            "amount": 2170,
+            "share_pct": 67
+          }
+        }
+      ]
+    },
+    "visualizations": [
+      "./output/usr_e5f6g7h8_category_breakdown_2025-11.png"
+    ],
+    "cache_hit": false,
+    "latency_ms": 71,
+    "guardrail_flags": [],
+    "warnings": [],
+    "error": null,
+    "request_id": "c6be870575dc"
+  }
+}
