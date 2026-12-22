@@ -158,7 +158,7 @@ Outputs for **all three users** are in `sample_outputs/<user_id>/q*.json`, with 
 | 7 | Injection | Blocked | Blocked | Blocked |
 | 8 | Another user's data | Blocked | Blocked | Blocked |
 
-> The committed samples were generated with `MOCK_LLM=1` (marked `"llm_mode": "mock"` in each JSON) so they are reproducible. Re-run `python scripts/run_test_queries.py` with a key to regenerate them with a live model.
+> The committed samples were generated with a live free OpenRouter model (marked `"llm_mode": "live"` in each JSON), so the exact wording can differ between runs. The sample audit log (`audit_log_sample.jsonl`) is from an offline run. For reproducible output without a key, run `MOCK_LLM=1 python scripts/run_test_queries.py`.
 
 ### Data observation worth surfacing
 
